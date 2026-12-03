@@ -117,7 +117,7 @@ export function Hero() {
                 href="https://github.com/NiteshChaudhari-exe/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-300 hover:scale-125"
+                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
                 aria-label="GitHub"
               >
                 <Github size={26} />
@@ -126,7 +126,7 @@ export function Hero() {
                 href="https://www.linkedin.com/in/chaudhariniteshraj/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-300 hover:scale-125"
+                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={26} />
@@ -135,7 +135,7 @@ export function Hero() {
                 href="https://www.instagram.com/oyee_nitesh__/" 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-300 hover:scale-125"
+                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
                 aria-label="Instagram"
               >
                 <Instagram size={26} />

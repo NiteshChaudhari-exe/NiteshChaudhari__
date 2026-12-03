@@ -25,7 +25,7 @@ export function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <div className="w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white">
+            <div className="group w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white">
               N<Heart size={15} className="text-red-500 fill-red-500" />
             </div>
             <p className="text-gray-400 mb-4">
@@ -84,7 +84,7 @@ export function Footer() {
           <p className="text-sm flex items-center gap-1 text-gray-400">
             © {currentYear} Nitesh Chaudhari.
           </p>
-          <p className="text-gray-400 text-sm flex items-center gap-1">
+          <p className="group text-gray-400 text-sm flex items-center gap-1">
             Made with <Heart size={16} className="text-red-500 fill-red-500" /> and lots of coffee.
           </p>
         </div>

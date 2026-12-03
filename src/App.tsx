@@ -2,7 +2,6 @@ import { Hero } from './components/Hero';
 import React, { Suspense, useEffect } from 'react';
 import { ToastContainer } from './components/Toast';
 import { SEO } from './components/SEO';
-import { ThemeProvider } from './contexts/ThemeContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PageSection } from './components/PageSection';
 import { motion } from 'framer-motion';
@@ -46,61 +45,59 @@ export default function App() {
   }, []);
 
   return (
-    <ThemeProvider>
-      <ErrorBoundary>
-        <SEO />
-        {/* Skip to main content link for accessibility */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50 focus:p-4 focus:bg-blue-600 focus:text-white focus:rounded-b-lg"
+    <ErrorBoundary>
+      <SEO />
+      {/* Skip to main content link for accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50 focus:p-4 focus:bg-blue-600 focus:text-white focus:rounded-b-lg"
+      >
+        Skip to main content
+      </a>
+      <Suspense fallback={<div className="w-full h-screen flex items-center justify-center">Loading...</div>}>
+        <ToastContainer />
+        <motion.div
+          className="min-h-screen bg-gray-900 transition-colors duration-300"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
         >
-          Skip to main content
-        </a>
-        <Suspense fallback={<div className="w-full h-screen flex items-center justify-center">Loading...</div>}>
-          <ToastContainer />
-          <motion.div 
-            className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Navigation />
-            <main id="main-content" role="main">
-              <Hero />
-              <PageSection 
-                id="about" 
-                className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
-                delay={0}
-              >
-                <About />
-              </PageSection>
-              <PageSection 
-                id="skills" 
-                className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
-                delay={1}
-              >
-                <Skills />
-              </PageSection>
-              <PageSection 
-                id="projects" 
-                className="py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden relative"
-                delay={2}
-              >
-                <Projects />
-              </PageSection>
-              <PageSection 
-                id="contact" 
-                className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
-                delay={3}
-              >
-                <Contact />
-              </PageSection>
-            </main>
-            <Footer />
-            <ScrollToTop />
-          </motion.div>
-        </Suspense>
-      </ErrorBoundary>
-    </ThemeProvider>
+          <Navigation />
+          <main id="main-content" role="main">
+            <Hero />
+            <PageSection
+              id="about"
+              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              delay={0}
+            >
+              <About />
+            </PageSection>
+            <PageSection
+              id="skills"
+              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              delay={1}
+            >
+              <Skills />
+            </PageSection>
+            <PageSection
+              id="projects"
+              className="py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden relative"
+              delay={2}
+            >
+              <Projects />
+            </PageSection>
+            <PageSection
+              id="contact"
+              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              delay={3}
+            >
+              <Contact />
+            </PageSection>
+          </main>
+          <Footer />
+          <ScrollToTop />
+        </motion.div>
+      </Suspense>
+    </ErrorBoundary>
   );
 }

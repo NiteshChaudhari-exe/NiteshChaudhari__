@@ -1,7 +1,6 @@
-import { Menu, X, Moon, Sun, MessageCircle } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from '../contexts/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
 import BlurText from '../components/BlurText';
 
@@ -13,7 +12,6 @@ interface NavItem {
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { isDark, toggleTheme } = useTheme();
   const activeSection = useActiveSection();
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
@@ -119,14 +117,6 @@ export function Navigation() {
               <MessageCircle size={16} />
               <span>Let&apos;s talk</span>
             </a>
-
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
 
             {/* Mobile Menu Button */}
             <button
