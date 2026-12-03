@@ -199,7 +199,7 @@ src/
 ### Replace Images
 
 Place your images in `public/assets/`:
-- Profile photo: `public/assets/me.jpg`
+- Profile photo: `public/assets/me.png`
 - Project screenshots: `public/assets/project-*.jpg`
 
 ### Update Social Links

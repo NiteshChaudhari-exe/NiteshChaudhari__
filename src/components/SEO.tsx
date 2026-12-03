@@ -12,7 +12,7 @@ export function SEO({
   title = 'Nitesh Chaudhari | Full-Stack Developer & Cybersecurity',
   description = 'Nitesh Chaudhari is a Kathmandu-based full-stack developer and cybersecurity enthusiast building secure, accessible web experiences.',
   author = 'Nitesh Chaudhari',
-  image = 'https://niteshchaudhari.vercel.app/assets/me.jpg',
+  image = 'https://niteshchaudhari.vercel.app/assets/me.png',
   url = 'https://niteshchaudhari.vercel.app/',
 }: SEOProps) {
   useEffect(() => {
@@ -79,7 +79,6 @@ export function SEO({
           sameAs: [
             'https://github.com/NiteshChaudhari-exe/',
             'https://www.linkedin.com/in/chaudhariniteshraj/',
-            'https://www.instagram.com/oyee_nitesh__/',
           ],
           knowsAbout: [
             'Full-stack web development',

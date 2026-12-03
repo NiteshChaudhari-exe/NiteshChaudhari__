@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Heart, Instagram } from 'lucide-react';
+import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,7 +15,6 @@ export function Footer() {
   const socialLinks = [
     { icon: Github, href: 'https://github.com/NiteshChaudhari-exe/', label: 'GitHub' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/chaudhariniteshraj/', label: 'LinkedIn' },
-    { icon: Instagram, href: 'https://www.instagram.com/oyee_nitesh__/', label: 'Instagram' },
     { icon: Mail, href: 'mailto:chaudharinitesh485@gmail.com', label: 'Email' },
   ];
 

@@ -279,7 +279,6 @@ Let's connect! Find me on:
 |----------|------|
 | 💼 **GitHub** | [@NiteshChaudhari-exe](https://github.com/NiteshChaudhari-exe/) |
 | 🔗 **LinkedIn** | [@chaudhariniteshraj](https://www.linkedin.com/in/chaudhariniteshraj/) |
-| 📸 **Instagram** | [@oyee_nitesh__](https://www.instagram.com/oyee_nitesh__/) |
 | 📧 **Email** | [chaudharinitesh485@gmail.com](mailto:chaudharinitesh485@gmail.com) |
 | 🌐 **Portfolio** | [niteshchaudhari.vercel.app](https://niteshchaudhari.vercel.app/) |
 

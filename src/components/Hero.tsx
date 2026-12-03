@@ -1,4 +1,4 @@
-import { ArrowDown, Github, Linkedin, Instagram } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LightRays from './LightRays';
@@ -131,14 +131,12 @@ export function Hero() {
               >
                 <Linkedin size={26} />
               </a>
-              <a 
-                href="https://www.instagram.com/oyee_nitesh__/" 
-                target="_blank"
-                rel="noopener noreferrer"
+              <a
+                href="mailto:chaudharinitesh485@gmail.com"
                 className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
-                aria-label="Instagram"
+                aria-label="Email"
               >
-                <Instagram size={26} />
+                <Mail size={26} />
               </a>
             </motion.div>
 
