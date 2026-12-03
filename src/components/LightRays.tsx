@@ -72,6 +72,7 @@ const getAnchorAndDir = (
 
 type Vec2 = [number, number];
 type Vec3 = [number, number, number];
+type Vec4 = [number, number, number, number];
 
 interface Uniforms {
   iTime: { value: number };
@@ -87,6 +88,9 @@ interface Uniforms {
   saturation: { value: number };
   mousePos: { value: Vec2 };
   mouseInfluence: { value: number };
+  ripple1: { value: Vec4 };
+  ripple2: { value: Vec4 };
+  ripple3: { value: Vec4 };
   noiseAmount: { value: number };
   distortion: { value: number };
 }
@@ -111,6 +115,7 @@ const LightRays: React.FC<LightRaysProps> = ({
   const rendererRef = useRef<Renderer | null>(null);
   const mouseRef = useRef({ x: 0.5, y: 0.5 });
   const smoothMouseRef = useRef({ x: 0.5, y: 0.5 });
+  const nextRippleRef = useRef(0);
   const animationIdRef = useRef<number | null>(null);
   const meshRef = useRef<Mesh | null>(null);
   const cleanupFunctionRef = useRef<(() => void) | null>(null);
@@ -194,6 +199,9 @@ uniform float fadeDistance;
 uniform float saturation;
 uniform vec2  mousePos;
 uniform float mouseInfluence;
+uniform vec4  ripple1;
+uniform vec4  ripple2;
+uniform vec4  ripple3;
 uniform float noiseAmount;
 uniform float distortion;
 
@@ -201,6 +209,31 @@ varying vec2 vUv;
 
 float noise(vec2 st) {
   return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+}
+
+float smoothNoise(vec2 st) {
+  vec2 cell = floor(st);
+  vec2 local = fract(st);
+  local = local * local * (3.0 - 2.0 * local);
+
+  float lower = mix(noise(cell), noise(cell + vec2(1.0, 0.0)), local.x);
+  float upper = mix(noise(cell + vec2(0.0, 1.0)), noise(cell + vec2(1.0, 1.0)), local.x);
+  return mix(lower, upper, local.y);
+}
+
+float rippleWave(vec2 uv, vec4 ripple) {
+  float age = iTime - ripple.z;
+  if (age < 0.0 || age > 2.4) return 0.0;
+
+  vec2 delta = (uv - ripple.xy) * vec2(iResolution.x / iResolution.y, 1.0);
+  float distanceFromClick = length(delta);
+  float radius = age * 0.36;
+  float width = 0.012 + age * 0.004;
+  float outerRing = exp(-pow((distanceFromClick - radius) / width, 2.0));
+  float innerRing = exp(-pow((distanceFromClick - radius * 0.68) / (width * 1.4), 2.0));
+  float fade = (1.0 - smoothstep(1.7, 2.4, age)) * exp(-age * 0.35);
+
+  return (outerRing + innerRing * 0.38) * fade;
 }
 
 float rayStrength(vec2 raySource, vec2 rayRefDirection, vec2 coord,
@@ -248,6 +281,12 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
   fragColor = rays1 * 0.5 + rays2 * 0.4;
 
+  vec2 uv = coord / iResolution.xy;
+  vec2 smokeDrift = vec2(iTime * 0.018, -iTime * 0.026);
+  float smokeWarp = smoothNoise(uv * vec2(3.0, 5.0) + smokeDrift);
+  float smoke = smoothNoise(uv * vec2(5.0, 8.0) + smokeDrift + vec2(smokeWarp * 1.6));
+  float smokeAlpha = smoothstep(0.42, 0.76, smoke) * 0.075;
+
   if (noiseAmount > 0.0) {
     float n = noise(coord * 0.01 + iTime * 0.1);
     fragColor.rgb *= (1.0 - noiseAmount + noiseAmount * n);
@@ -264,6 +303,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   }
 
   fragColor.rgb *= raysColor;
+  fragColor.rgb += vec3(0.2, 0.25, 0.3) * smokeAlpha;
+  fragColor.a = max(fragColor.a, smokeAlpha);
+
+  float ripple = max(rippleWave(uv, ripple1), max(rippleWave(uv, ripple2), rippleWave(uv, ripple3)));
+  float rippleAlpha = ripple * 0.32;
+  fragColor.rgb += vec3(0.28, 0.72, 0.88) * ripple;
+  fragColor.a = max(fragColor.a, rippleAlpha);
 }
 
 void main() {
@@ -288,6 +334,9 @@ void main() {
         saturation: { value: saturation },
         mousePos: { value: [0.5, 0.5] },
         mouseInfluence: { value: mouseInfluence },
+        ripple1: { value: [0.0, 0.0, -10.0, 0.0] },
+        ripple2: { value: [0.0, 0.0, -10.0, 0.0] },
+        ripple3: { value: [0.0, 0.0, -10.0, 0.0] },
         noiseAmount: { value: noiseAmount },
         distortion: { value: distortion }
       };
@@ -466,13 +515,38 @@ void main() {
     }
   }, [followMouse]);
 
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      const container = containerRef.current;
+      const uniforms = uniformsRef.current;
+      const hero = container?.closest('#home');
+
+      if (!container || !uniforms || !hero || event.button !== 0 ||
+          !(event.target instanceof Node) || !hero.contains(event.target)) {
+        return;
+      }
+
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const x = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
+      const y = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1);
+      const rippleSlots = [uniforms.ripple1, uniforms.ripple2, uniforms.ripple3];
+      rippleSlots[nextRippleRef.current].value = [x, y, uniforms.iTime.value, 0];
+      nextRippleRef.current = (nextRippleRef.current + 1) % rippleSlots.length;
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown);
+    return () => window.removeEventListener('pointerdown', handlePointerDown);
+  }, []);
+
   // Fallback gradient for browsers without WebGL support
   if (!webGLSupported) {
     return (
       <div
         className={`w-full h-full pointer-events-none z-[3] overflow-hidden relative ${className}`.trim()}
         style={{
-          background: 'radial-gradient(ellipse at top center, rgba(0, 255, 255, 0.1), transparent 70%)',
+          background: 'radial-gradient(ellipse at 30% 65%, rgba(148, 163, 184, 0.08), transparent 55%), radial-gradient(ellipse at 70% 40%, rgba(125, 211, 252, 0.07), transparent 60%), radial-gradient(ellipse at top center, rgba(0, 255, 255, 0.1), transparent 70%)',
         }}
       />
     );
