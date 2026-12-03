@@ -1,11 +1,14 @@
-import { Menu, X, Moon, Sun, Download } from 'lucide-react';
+import { Menu, X, Moon, Sun, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../contexts/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
 import BlurText from '../components/BlurText';
-import './navigation.css';
-import type { NavItem } from '../types';
+
+interface NavItem {
+  label: string;
+  href: string;
+}
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,6 +57,7 @@ export function Navigation() {
   const navItems: NavItem[] = [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contact', href: '#contact' },
   ];
@@ -109,13 +113,11 @@ export function Navigation() {
           {/* Actions */}
           <div className="flex items-center gap-3">
             <a
-              href="/CV.pdf"
-              download
-              className="hidden md:flex min-h-10 min-w-fit items-center justify-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:scale-105 active:scale-95 text-sm shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500 transition-all cv-button font-semibold"
-              aria-label="Download CV"
+              href="#contact"
+              className="hidden md:flex min-h-10 min-w-fit items-center justify-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:scale-105 active:scale-95 text-sm shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500 transition-all font-semibold"
             >
-              <Download size={16} />
-              <span>CV</span>
+              <MessageCircle size={16} />
+              <span>Let&apos;s talk</span>
             </a>
 
             <button
@@ -131,6 +133,8 @@ export function Navigation() {
               onClick={() => setIsOpen(!isOpen)}
               className="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -139,7 +143,7 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-700" ref={mobileMenuRef}>
+          <div id="mobile-navigation" className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-700" ref={mobileMenuRef}>
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -157,14 +161,6 @@ export function Navigation() {
                 </a>
               );
             })}
-            <a
-              href="/CV.pdf"
-              download
-              className="w-full mt-4 flex min-h-12 items-center justify-center gap-2 px-4 py-2 text-white rounded-lg transition-all duration-500 cv-button-mobile hover:scale-105 active:scale-95 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500"
-            >
-              <Download size={16} />
-              <span>Download CV</span>
-            </a>
           </div>
         )}
       </div>

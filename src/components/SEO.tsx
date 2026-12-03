@@ -10,11 +10,11 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = 'Nitesh Chaudhari - Full Stack Developer',
-  description = 'Professional portfolio showcasing web development projects, skills, and experience. Specializing in React, TypeScript, Node.js, and modern web technologies.',
-  keywords = 'web developer, full stack developer, react developer, typescript, portfolio, frontend, backend, UI/UX',
+  title = 'Nitesh Chaudhari | Full Stack Developer',
+  description = 'Nitesh Chaudhari builds thoughtful, performant web applications with security and accessibility in mind.',
+  keywords = 'Nitesh Chaudhari, full stack developer, web development, application security, React, TypeScript',
   author = 'Nitesh Chaudhari',
-  image = '/og-image.jpg',
+  image = 'https://niteshchaudhari.vercel.app/assets/me.jpg',
   url = 'https://niteshchaudhari.vercel.app',
 }: SEOProps) {
   useEffect(() => {

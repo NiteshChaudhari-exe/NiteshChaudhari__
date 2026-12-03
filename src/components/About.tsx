@@ -25,19 +25,16 @@ export function About() {
               />
             </div>
             
-            <div className={`space-y-4 transition-all duration-1000 ease-out delay-[400ms] ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
+            <div className={`space-y-4 transition-all duration-1000 ease-out delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
               <h3 className="text-gray-900 dark:text-gray-100 mb-4">Crafting Secure & Impactful Digital Solutions</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                I’m a full stack developer and cyber security enthusiast, passionate about building seamless, high-performance web applications that are as secure as they are beautiful. My experience spans startups, agencies, and enterprise teams, delivering everything from interactive landing pages to robust SaaS platforms—with security and privacy always top of mind.
+                I’m a full-stack developer and cybersecurity enthusiast who enjoys building clear, performant web applications with security and privacy in mind.
               </p>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                I thrive at the intersection of design, engineering, and security—translating ideas into pixel-perfect, accessible, and scalable products. I’m equally at home performing ethical hacking, penetration testing, and implementing best practices to safeguard users and data.
+                I’m interested in the intersection of design, engineering, and security: turning ideas into accessible, maintainable products and understanding how to protect the people who use them.
               </p>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Beyond code, I’m passionate about mentoring, open source, and collaborating with diverse teams. Whether architecting a new feature, optimizing performance, or conducting a security audit, I bring curiosity, empathy, and a relentless drive for quality to every project.
-              </p>
-              <p className="text-gray-600 dark:text-gray-400">
-                Outside of tech, you’ll find me exploring new security challenges, participating in CTFs, or sharing knowledge with the developer and cyber security community.
+                I bring curiosity and care to the details, from thoughtful interfaces and performance to safer engineering practices. Outside of building, I enjoy exploring security challenges and learning through CTFs.
               </p>
             </div>
           </div>

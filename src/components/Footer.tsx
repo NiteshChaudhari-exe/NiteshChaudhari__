@@ -5,17 +5,10 @@ export function Footer() {
 
   const footerLinks = {
     navigation: [
-      { label: 'Home', href: '#home' },
       { label: 'About', href: '#about' },
       { label: 'Skills', href: '#skills' },
       { label: 'Projects', href: '#projects' },
       { label: 'Contact', href: '#contact' },
-    ],
-    resources: [
-      { label: 'Blog', href: '#blog' },
-      { label: 'Experience', href: '#experience' },
-      { label: 'Certifications', href: '#certifications' },
-      { label: 'Testimonials', href: '#testimonials' },
     ],
   };
 
@@ -29,14 +22,14 @@ export function Footer() {
   return (
     <footer className="bg-gray-900 dark:bg-black text-gray-300 py-12">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white">
               N<Heart size={15} className="text-red-500 fill-red-500" />
             </div>
-            <p className="text-gray-400 mb-4 hover:text-white transition-color hover:scale-105 duration-1000">
-              Building amazing digital experiences with passion and precision.
+            <p className="text-gray-400 mb-4">
+              Thoughtful web experiences, built with security and users in mind.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social, index) => {
@@ -45,8 +38,8 @@ export function Footer() {
                   <a
                     key={index}
                     href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={social.href.startsWith('http') ? '_blank' : undefined}
+                    rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="w-10 h-10 bg-gray-800 dark:bg-gray-900 rounded-full flex items-center justify-center hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 transition-all duration-300 hover:scale-110"
                     aria-label={social.label}
                   >
@@ -57,8 +50,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
-          <div>
+          <nav aria-label="Footer navigation">
             <h4 className="text-white mb-4">Navigation</h4>
             <ul className="space-y-2">
               {footerLinks.navigation.map((link, index) => (
@@ -72,51 +64,29 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-white mb-4">Resources</h4>
-            <ul className="space-y-2">
-              {footerLinks.resources.map((link, index) => (
-                <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-white transition-colors hover:scale-105 duration-800"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </nav>
 
           {/* Contact */}
           <div>
             <h4 className="text-white mb-4">Get In Touch</h4>
-            <p className="text-gray-400 mb-2 hover:scale-105 duration-1000 hover:text-white transition-colors">chaudharinitesh485@gmail.com</p>
-            <p className="text-gray-400 mb-2 hover:scale-105 duration-1000 hover:text-white transition-colors">+977 9821750929</p>
-            <p className="text-gray-400 hover:scale-105 duration-1000 hover:text-white transition-colors">Kathmandu, Nepal (Asia)</p>
+            <a href="mailto:chaudharinitesh485@gmail.com" className="block text-gray-400 mb-2 hover:text-white transition-colors">
+              chaudharinitesh485@gmail.com
+            </a>
+            <a href="tel:+9779821750929" className="block text-gray-400 mb-2 hover:text-white transition-colors">
+              +977 9821750929
+            </a>
+            <p className="text-gray-400">Kathmandu, Nepal</p>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
+          <p className="text-sm flex items-center gap-1 text-gray-400">
             © {currentYear} Nitesh Chaudhari.
-           
           </p>
-          <p className="text-gray-400 text-sm flex items-center gap-1 hover:text-white transition-colors">
+          <p className="text-gray-400 text-sm flex items-center gap-1">
             Made with <Heart size={16} className="text-red-500 fill-red-500" /> and lots of coffee.
           </p>
-          <div className="flex gap-6 text-sm text-gray-400 hover:text-white transition-colors">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors ">
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
     </footer>

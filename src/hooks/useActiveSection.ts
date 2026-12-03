@@ -4,7 +4,7 @@ export function useActiveSection() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = ['home', 'about', 'experience', 'skills', 'projects', 'certifications', 'testimonials', 'blog', 'contact'];
+    const sections = ['home', 'about', 'skills', 'projects', 'contact'];
     
     const observer = new IntersectionObserver(
       (entries) => {

@@ -132,7 +132,7 @@ export function Contact() {
                   </div>
                   <div>
                     <p className="text-gray-900 dark:text-white mb-1">Phone</p>
-                    <a href="tel:+1234567890" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                    <a href="tel:+9779821750929" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
                       +977 9821750929
                     </a>
                   </div>
@@ -152,9 +152,9 @@ export function Contact() {
               </div>
 
               <div className="mt-8 p-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg text-white">
-                <h4 className="mb-2">Available for freelance projects</h4>
+                <h4 className="mb-2">Have a project or opportunity?</h4>
                 <p className="text-blue-100 text-sm">
-                  I'm currently available for freelance work and exciting opportunities. Let's create something amazing together!
+                  I welcome conversations about projects, roles, and ideas. Send me a message and let&apos;s connect.
                 </p>
               </div>
             </div>

@@ -1,12 +1,11 @@
 import { Code, Palette, Smartphone, Database, Globe, Zap } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { useState, useEffect } from 'react';
 
 const skills = [
   {
     icon: Code,
     title: 'Frontend Development',
-    description: 'Expert in React, TypeScript, and modern CSS frameworks',
+    description: 'Building responsive interfaces with modern frontend tools',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'],
   },
   {
@@ -40,37 +39,6 @@ const skills = [
     technologies: ['Git', 'Docker', 'CI/CD', 'Testing'],
   },
 ];
-
-const skillLevels = [
-  { name: 'React & TypeScript', level: 95 },
-  { name: 'Node.js & Express', level: 90 },
-  { name: 'CSS & Tailwind', level: 92 },
-  { name: 'Database Design', level: 85 },
-  { name: 'UI/UX Design', level: 80 },
-  { name: 'DevOps & Cloud', level: 75 },
-];
-
-function ProgressBar({ level, isVisible, delay }: { level: number; isVisible: boolean; delay: number }) {
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    if (isVisible) {
-      const timer = setTimeout(() => {
-        setWidth(level);
-      }, delay);
-      return () => clearTimeout(timer);
-    }
-  }, [isVisible, level, delay]);
-
-  return (
-    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
-      <div
-        className="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full transition-all duration-1500 ease-out"
-        style={{ width: `${width}%` }}
-      />
-    </div>
-  );
-}
 
 export function Skills() {
   const { ref, isVisible } = useScrollAnimation(0.2);
@@ -116,21 +84,6 @@ export function Skills() {
             })}
           </div>
 
-          {/* Progress Bars */}
-          <div className={`max-w-3xl mx-auto transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '800ms' }}>
-            <h3 className="text-gray-900 dark:text-white mb-6 text-center">Proficiency Levels</h3>
-            <div className="space-y-6">
-              {skillLevels.map((skill, index) => (
-                <div key={index}>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-gray-700 dark:text-gray-300">{skill.name}</span>
-                    <span className="text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                  </div>
-                  <ProgressBar level={skill.level} isVisible={isVisible} delay={900 + index * 100} />
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </>

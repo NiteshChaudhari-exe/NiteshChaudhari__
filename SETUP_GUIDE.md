@@ -3,7 +3,7 @@
 ## Quick Start
 
 ### Prerequisites
-- Node.js 18.x or 20.x
+- Node.js 22.x or 24.x (22.13+)
 - npm or yarn package manager
 - Git
 
@@ -104,7 +104,9 @@ Visit `http://localhost:5173` in your browser.
    VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
    ```
 
-### Setting Up reCAPTCHA (Optional)
+### reCAPTCHA (Not Currently Integrated)
+
+This static portfolio does not currently implement reCAPTCHA. A frontend site key by itself does not protect the contact form; add a backend or serverless endpoint that verifies each token before enabling it.
 
 1. **Register Site**
    - Go to [reCAPTCHA Admin Console](https://www.google.com/recaptcha/admin)
@@ -112,13 +114,13 @@ Visit `http://localhost:5173` in your browser.
 
 2. **Get Keys**
    - Site Key: For frontend
-   - Secret Key: For backend validation
+   - Secret Key: Backend-only; never add it to a `VITE_` variable
 
 3. **Add to `.env.local`**
    ```env
    VITE_RECAPTCHA_SITE_KEY=your_site_key_here
-   VITE_RECAPTCHA_SECRET_KEY=your_secret_key_here
    ```
+   Configure the secret key separately in your backend or serverless function environment as `RECAPTCHA_SECRET_KEY`. Vite exposes `VITE_*` variables in the browser bundle, so never use that prefix for secrets.
 
 ---
 
@@ -152,11 +154,12 @@ npm run lint
 src/
 ├── components/          # React components
 │   ├── About.tsx
-│   ├── Blog.tsx
 │   ├── Contact.tsx
 │   ├── ErrorBoundary.tsx
+│   ├── Hero.tsx
 │   ├── Navigation.tsx
 │   ├── Projects.tsx
+│   ├── Skills.tsx
 │   └── ... other components
 ├── contexts/            # React context & providers
 │   ├── ThemeContext.tsx
@@ -167,8 +170,6 @@ src/
 ├── lib/                 # Utilities & services
 │   ├── formService.ts   # Email submission service
 │   └── utils.ts
-├── types/               # TypeScript type definitions
-│   └── index.ts
 ├── styles/              # Global styles
 │   └── globals.css
 └── App.tsx             # Main application component
@@ -184,10 +185,10 @@ src/
    - Update roles, headline, description
 
 2. **About Section** - [src/components/About.tsx](src/components/About.tsx)
-   - Add your bio, skills, experience
+   - Add your bio and interests
 
 3. **Projects Section** - [src/components/Projects.tsx](src/components/Projects.tsx)
-   - Add your portfolio projects
+   - Link verified projects and public repositories
 
 4. **Contact Section** - [src/components/Contact.tsx](src/components/Contact.tsx)
    - Update email, phone, social links

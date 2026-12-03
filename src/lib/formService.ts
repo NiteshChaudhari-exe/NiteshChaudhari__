@@ -38,10 +38,8 @@ export async function sendContactFormEmailJS(formData: FormData): Promise<EmailR
     // Dynamic import EmailJS to keep bundle smaller
     const emailjs = await import('@emailjs/browser');
     
-    // Initialize EmailJS (safe to call multiple times)
-    if (!emailjs.default.init) {
-      emailjs.default.init(publicKey);
-    }
+    // Initialize EmailJS for this browser session.
+    emailjs.default.init(publicKey);
 
     // Send email with template
     const response = await emailjs.default.send(

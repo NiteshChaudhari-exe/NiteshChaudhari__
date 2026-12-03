@@ -28,21 +28,16 @@
 - **Dark Mode Support** — Native theme persistence with system preference detection
 - **Responsive Design** — Mobile-first approach, optimized for all screen sizes
 - **Smooth Animations** — Scroll-triggered animations and Framer Motion effects
-- **Interactive Components** — Stats counters, logo loops, and engaging elements
+- **Clear Portfolio Content** — Focused sections without unverified sample claims
 
 ### 📱 Core Sections
 - **Hero** — Eye-catching introduction with animated background
 - **About** — Professional bio and personal branding section
 - **Skills** — Technical expertise showcase with categorized skills
-- **Projects** — Portfolio work with live demos and GitHub links
-- **Experience** — Career timeline and professional history
-- **Certifications** — Credentials and achievement badges
-- **Blog** — Articles and technical posts (if enabled)
-- **Testimonials** — Client/colleague recommendations and feedback
+- **Projects** — Direct access to public repositories on GitHub
 - **Contact** — Easy-to-use contact form with validation
 - **SEO** — Meta tags, Open Graph, and structured data
 - **Notifications** — Toast messages for user feedback
-- **Loading** — Elegant loading screen animations
 - **Animated Footer** — Interactive elements with animated heart icon
 
 ### ⚡ Performance & Developer Experience
@@ -60,7 +55,7 @@
 | **Styling** | Tailwind CSS 3.4 + PostCSS |
 | **Animations** | Framer Motion 12 + Custom CSS |
 | **Icons** | Lucide React + React Icons |
-| **UI Components** | Shadcn, OGL |
+| **Visual Effects** | OGL |
 | **Developer Tools** | ESLint, TypeScript 5.9 |
 | **Package Manager** | npm |
 
@@ -73,7 +68,7 @@ my-portfolio/
 ├── ⚙️  vite.config.ts          # Vite configuration
 ├── 🎨 tailwind.config.js      # Tailwind CSS configuration
 ├── 📋 tsconfig.json           # TypeScript configuration
-├── 🚫 .eslintrc.js            # ESLint rules
+├── 🚫 eslint.config.js        # ESLint rules
 │
 ├── 📁 public/                 # Static assets
 │   └── assets/                # Images and media files
@@ -83,28 +78,18 @@ my-portfolio/
     ├── 📱 App.tsx             # Root component
     ├── 🎨 index.css           # Global styles
     │
-    ├── 📦 components/         # React components (TypeScript only)
+    ├── 📦 components/         # React components
     │   ├── Hero.tsx           # Hero section with animations
     │   ├── About.tsx          # About/bio section
     │   ├── Skills.tsx         # Technical skills showcase
-    │   ├── Projects.tsx       # Portfolio projects
-    │   ├── Experience.tsx     # Work experience timeline
-    │   ├── Certifications.tsx # Certifications & credentials
-    │   ├── Blog.tsx           # Blog posts section
-    │   ├── Testimonials.tsx   # Client/colleague testimonials
+    │   ├── Projects.tsx       # GitHub profile link
     │   ├── Contact.tsx        # Contact form & CTA
     │   ├── Navigation.tsx     # Navigation bar
     │   ├── Footer.tsx         # Footer with animated heart
-    │   ├── LoadingScreen.tsx  # Loading animation
     │   ├── Toast.tsx          # Notification system
-    │   ├── StatsCounter.tsx   # Animated statistics
-    │   ├── LogoLoop.tsx       # Logo carousel
     │   ├── customTransitions.css
     │   ├── figma/
     │   │   └── ImageWithFallback.tsx
-    │   ├── pages/
-    │   │   └── Logoloop.tsx
-    │   └── ui/                # Shadcn UI components
     │
     ├── 🎭 contexts/           # React contexts
     │   └── ThemeContext.tsx   # Dark mode theme provider
@@ -126,7 +111,7 @@ my-portfolio/
 ## 🚀 Quick Start
 
 ### System Requirements
-- **Node.js** ≥ 18.0.0 ([Download](https://nodejs.org))
+- **Node.js** ≥ 22.13.0 ([Download](https://nodejs.org))
 - **npm** ≥ 9.0.0 or **yarn** ≥ 3.0.0
 - **Git** for version control ([Download](https://git-scm.com))
 - Any modern code editor (VS Code recommended)
@@ -187,9 +172,7 @@ Update these files with your details:
 │   ├── Hero.tsx              # Your title, tagline, CTA
 │   ├── About.tsx             # Biography and profile image
 │   ├── Skills.tsx            # Technical expertise
-│   ├── Projects.tsx          # Your portfolio projects
-│   ├── Experience.tsx        # Work history timeline
-│   ├── Certifications.tsx    # Degrees and credentials
+│   ├── Projects.tsx          # GitHub profile and public work
 │   └── Contact.tsx           # Contact information
 ├── src/components/Footer.tsx # Social media links
 ├── src/components/SEO.tsx    # Meta tags and SEO
@@ -206,11 +189,11 @@ Customize the design system:
 #### 3. Configuration Files
 - **`vite.config.ts`** — Build optimization and plugin settings
 - **`tsconfig.json`** — TypeScript compiler options
-- **`.eslintrc.js`** — Code linting rules
+- **`eslint.config.js`** — Code linting rules
 - **`postcss.config.js`** — CSS preprocessing
 
 #### 4. Content & Assets
-- Replace favicon: `public/vite.svg` → `public/favicon.ico`
+- Update favicon: `public/assets/peace.svg`
 - Add images: Place all media in `public/assets/` folder
 - Update SEO: Edit `src/components/SEO.tsx` with your meta data
 - Configure contact: Update form service in `src/components/Contact.tsx`
@@ -219,9 +202,7 @@ Customize the design system:
 - [ ] Update hero section with your name and title
 - [ ] Add your profile photo to About section
 - [ ] List your technical skills and expertise
-- [ ] Showcase your best projects with links
-- [ ] Update work experience timeline
-- [ ] Add your credentials and certifications
+- [ ] Add verified projects with working links
 - [ ] Configure social media links in footer
 - [ ] Update contact information and form
 - [ ] Customize color scheme in Tailwind config
@@ -273,7 +254,7 @@ Customize the design system:
 - **Framer Motion 12** — Professional animation library
 - **Lucide React** — Beautiful SVG icons
 - **React Icons** — Additional icon library
-- **Shadcn** — High-quality UI components
+- **OGL** — WebGL light-ray background effect
 
 ### Development
 - **ESLint** — Code quality and consistency

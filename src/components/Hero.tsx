@@ -4,52 +4,32 @@ import { motion, AnimatePresence } from 'framer-motion';
 import LightRays from './LightRays';
 import './hero.css';
 
-const roles = [
-  'Full Stack Developer',
-  'Cyber Security Specialist',
-  'Penetration Tester',
-  'Security Architect',
-  'Problem Solver',
-  'Tech Innovator',
-  'Ethical Hacker',
-  'DevSecOps Engineer',
-];
+const roles = ['Full-Stack Developer', 'CyberSecurity Enthusiast', 'Open Source Contributor', 'Tech Blogger', 'UI/UX Designer','Problem Solver'];
 
 export function Hero() {
-    // Scroll to #home on mount to ensure home page appears on refresh
-    useEffect(() => {
-      const homeSection = document.getElementById('home');
-      if (homeSection) {
-        homeSection.scrollIntoView({ behavior: 'auto' });
-      }
-    }, []);
   const [currentRole, setCurrentRole] = useState(0);
-  const [displayText, setDisplayText] = useState('');
+  const [displayText, setDisplayText] = useState(roles[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const role = roles[currentRole];
-    const updateText = () => {
-      if (!isDeleting) {
-        setDisplayText(role.substring(0, displayText.length + 1));
-        if (displayText === role) {
-          setTimeout(() => setIsDeleting(true), 2500); // Increased pause to 2.5s
-        }
+    const isComplete = displayText === role;
+    const isEmpty = displayText.length === 0;
+    const timeout = setTimeout(() => {
+      if (isDeleting && isEmpty) {
+        setIsDeleting(false);
+        setCurrentRole((previous) => (previous + 1) % roles.length);
+      } else if (!isDeleting && isComplete) {
+        setIsDeleting(true);
       } else {
-        setDisplayText(role.substring(0, displayText.length - 1));
-        if (displayText === '') {
-          setIsDeleting(false);
-          setCurrentRole((prev) => (prev + 1) % roles.length);
-        }
+        setDisplayText(role.substring(0, displayText.length + (isDeleting ? -1 : 1)));
       }
-    };
-
-    const timeout = setTimeout(updateText, isDeleting ? 75 : 90); // Optimized: typing 90ms, deleting 75ms
+    }, isComplete ? 1800 : isDeleting ? 45 : 65);
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, currentRole]);
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 pt-16 relative overflow-hidden">
+    <section id="home" className="min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 pt-16 relative overflow-hidden">
       {/* LightRays background */}
       <div className="absolute inset-0 w-full h-[950px] top-0 left-0 z-0">
         <LightRays
@@ -71,53 +51,44 @@ export function Hero() {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 dark:bg-purple-400/5 rounded-full blur-3xl animate-float-delayed"></div>
       </div>
 
-      <div className="container mx-auto px-6 py-15 relative z-10">
+      <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <AnimatePresence>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, x: 40 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 40 }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
-              className="mb-8"
-            >
-           
-            </motion.div>
-
             <motion.h1
-              initial={{ opacity: 0, y: 0 }}
+              key="hero-role"
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 1.5, delay: 3.2, ease: 'easeOut' }}
-              className="text-gray-900 dark:text-white mb-4"
+              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
+              className="hero-title-perspective text-gray-600 dark:text-gray-300 mb-4 min-h-[2.5rem] text-2xl sm:text-3xl font-semibold"
             >
-               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600"></span>
+              <span className="sr-only">Full-stack developer and cybersecurity enthusiast.</span>
+              <span
+                aria-hidden="true"
+                className="hero-title-extruded hero-title-rgb text-transparent bg-clip-text"
+              >
+                {displayText}
+              </span>
+              <span aria-hidden="true" className="hero-rgb-cursor animate-pulse">|</span>
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              key="hero-description"
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 1.5, delay: 3.5, ease: 'easeIn' }}
+              transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
               className="mb-8"
             >
-              <p className="text-gray-600 dark:text-gray-300 mb-2 min-h-[2rem] text-3xl font-bold">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">
-                  {displayText}
-                </span>
-                <span className="animate-pulse">|</span>
-              </p>
-              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg pt-20">
-              <span className='text-2xl'>IN A WORLD FULL OF NOISE,</span> I Build Systems That Stay Silent, Fast, And Never Betraying The User—-<br/>
-              Crafted with the precision of a tailor in Palermo and the discipline of a Shelby plan.
+              <p className="hero-copy-depth text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg sm:text-xl leading-relaxed">
+                I build thoughtful, performant web applications with security and accessibility in mind—turning complex ideas into dependable digital experiences.
               </p>
             </motion.div>
 
             <motion.div
+              key="hero-actions"
               initial={{ opacity: 0, x: 0 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.9, delay: 3.0, ease: 'easeOut' }}
+              transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
               className="flex items-center justify-center gap-4 pt-10 flex-wrap"
             >
               <a
@@ -135,10 +106,11 @@ export function Hero() {
             </motion.div>
 
             <motion.div
+              key="hero-socials"
               initial={{ opacity: 0, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.8, delay: 2.5, ease: 'easeOut' }}
+              transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
               className="flex items-center justify-center gap-6 pt-10"
             >
               <a 
@@ -171,10 +143,11 @@ export function Hero() {
             </motion.div>
 
             <motion.div
+              key="hero-scroll"
               initial={{ opacity: 0, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 1, delay: 4.5, ease: 'easeOut' }}
+              transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
               className="pt-10"
             >
               <a href="#about" className="inline-block text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors mt-5" aria-label="Scroll to about section">

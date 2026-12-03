@@ -53,7 +53,7 @@
 - **Result**: 2 errors → 0 errors
 
 ### 2. Added GitHub Actions CI/CD ✅
-- **Stage 1**: Lint & Build (Node 18.x, 20.x)
+- **Stage 1**: Lint & Build (Node 22.x, 24.x)
 - **Stage 2**: Type Coverage (TypeScript validation)
 - **Stage 3**: Deploy to Vercel (auto on main push)
 - **Stage 4**: Performance Check (bundle validation)

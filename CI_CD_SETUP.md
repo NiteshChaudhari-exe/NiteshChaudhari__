@@ -12,12 +12,12 @@ A complete **GitHub Actions CI/CD pipeline** has been configured in [`.github/wo
 ### Pipeline Stages
 
 #### 1. **Lint & Build** (Runs on all pushes and PRs)
-- Tests on Node.js 18.x and 20.x
+- Tests on Node.js 22.x and 24.x
 - Installs dependencies
 - Runs ESLint
 - Builds project
 - Verifies `dist/` output
-- Uploads artifacts (for Node 20)
+- Uploads artifacts (for Node 24)
 
 #### 2. **Test Coverage** (Runs on all pushes and PRs)
 - TypeScript type checking
@@ -147,7 +147,7 @@ Push to main
 
 **Problem**: Build passes locally but fails in GitHub Actions  
 **Solution**:
-1. Check Node.js version (18.x or 20.x)
+1. Check Node.js version (22.x or 24.x; Node 22.13+)
 2. Clear npm cache: `npm ci` installs from lock file
 3. Check for environment-specific issues
 
