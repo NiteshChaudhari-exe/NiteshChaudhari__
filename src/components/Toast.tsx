@@ -29,9 +29,9 @@ export function ToastContainer() {
         };
 
         const bgColors = {
-          success: 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800',
-          error: 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800',
-          info: 'bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800',
+          success: 'bg-green-900/30 border-green-800',
+          error: 'bg-red-900/30 border-red-800',
+          info: 'bg-blue-900/30 border-blue-800',
         };
 
         return (
@@ -40,10 +40,10 @@ export function ToastContainer() {
             className={`group flex items-start gap-3 p-4 rounded-lg border shadow-lg backdrop-blur-sm animate-slide-in-right ${bgColors[toast.type]} max-w-md`}
           >
             {icons[toast.type]}
-            <p className="flex-1 text-gray-900 dark:text-white text-sm">{toast.message}</p>
+            <p className="flex-1 text-sm text-white">{toast.message}</p>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              className="text-slate-300 transition-colors hover:text-white"
               aria-label="Close notification"
             >
               <X size={18} />

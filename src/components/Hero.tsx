@@ -29,7 +29,7 @@ export function Hero() {
   }, [displayText, isDeleting, currentRole]);
 
   return (
-    <section id="home" className="min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 pt-16 relative overflow-hidden">
+    <section id="home" className="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 pt-16">
       {/* LightRays background */}
       <div className="absolute inset-0 w-full h-[950px] top-0 left-0 z-0">
         <LightRays
@@ -47,8 +47,8 @@ export function Hero() {
       </div>
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-400/5 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 dark:bg-purple-400/5 rounded-full blur-3xl animate-float-delayed"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-violet-400/10 rounded-full blur-3xl animate-float-delayed"></div>
       </div>
 
       <div className="container mx-auto px-6 py-20 relative z-10">
@@ -59,7 +59,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-              className="hero-title-perspective text-gray-600 dark:text-gray-300 mb-4 min-h-[2.5rem] text-2xl sm:text-3xl font-semibold"
+              className="hero-title-perspective mb-4 min-h-[2.5rem] text-2xl font-semibold text-slate-200 sm:text-3xl"
             >
               <span className="sr-only">Full-stack developer and cybersecurity enthusiast.</span>
               <span
@@ -78,7 +78,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
               className="mb-8"
             >
-              <p className="hero-copy-depth text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg sm:text-xl leading-relaxed">
+              <p className="hero-copy-depth mx-auto max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
                 I build thoughtful, performant web applications with security and accessibility in mind—turning complex ideas into dependable digital experiences.
               </p>
             </motion.div>
@@ -99,7 +99,7 @@ export function Hero() {
               </a>
               <a
                 href="#projects"
-                className="min-h-12 min-w-48 px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg transition-all duration-500 hover:scale-105 active:scale-95 relative overflow-hidden hero-button-outline flex items-center justify-center font-semibold focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-600"
+                className="min-h-12 min-w-48 px-8 py-3 border border-slate-600 text-slate-200 rounded-xl transition-all duration-300 hover:scale-105 hover:border-slate-400 hover:bg-white/5 active:scale-95 relative overflow-hidden hero-button-outline flex items-center justify-center font-semibold focus:outline-none focus:ring-2 focus:ring-slate-400"
               >
                 View Work
               </a>
@@ -117,7 +117,7 @@ export function Hero() {
                 href="https://github.com/NiteshChaudhari-exe/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
+                className="text-slate-300 transition-all duration-300 hover:scale-125 hover:text-white"
                 aria-label="GitHub"
               >
                 <Github size={26} />
@@ -126,14 +126,14 @@ export function Hero() {
                 href="https://www.linkedin.com/in/chaudhariniteshraj/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
+                className="text-slate-300 transition-all duration-300 hover:scale-125 hover:text-white"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={26} />
               </a>
               <a
                 href="mailto:chaudharinitesh485@gmail.com"
-                className="text-gray-600 dark:text-gray-400 transition-all duration-300 hover:scale-125"
+                className="text-slate-300 transition-all duration-300 hover:scale-125 hover:text-white"
                 aria-label="Email"
               >
                 <Mail size={26} />
@@ -148,7 +148,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
               className="pt-10"
             >
-              <a href="#about" className="inline-block text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors mt-5" aria-label="Scroll to about section">
+              <a href="#about" className="mt-5 inline-block text-slate-300 transition-colors hover:text-white" aria-label="Scroll to about section">
                 <ArrowDown size={32} />
               </a>
             </motion.div>

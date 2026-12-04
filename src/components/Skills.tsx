@@ -47,10 +47,10 @@ export function Skills() {
     <>
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto" ref={ref}>
-          <h2 className={`text-gray-900 dark:text-white mb-4 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-95'}`}>
+          <h2 className={`mb-4 text-center text-white transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-95'}`}>
             Skills & Expertise
           </h2>
-          <p className={`text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '150ms' }}>
+          <p className={`mx-auto mb-12 max-w-2xl text-center text-slate-300 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '150ms' }}>
             A comprehensive set of skills to bring your ideas to life
           </p>
 
@@ -61,19 +61,19 @@ export function Skills() {
               return (
                 <div
                   key={index}
-                  className={`group bg-white dark:bg-gray-900 p-6 rounded-lg shadow-sm hover:shadow-xl transition-all duration-1000 ease-out hover:-translate-y-2 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-90'}`}
+                  className={`group rounded-2xl border border-slate-700/70 bg-slate-800/80 p-6 shadow-lg shadow-black/10 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-blue-400/40 hover:bg-slate-800 hover:shadow-xl hover:shadow-blue-950/20 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-90'}`}
                   style={{ transitionDelay: isVisible ? `${200 + index * 100}ms` : '0ms' }}
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg shadow-blue-950/40 transition-transform duration-300 group-hover:scale-110">
                     <Icon className="text-white" size={24} />
                   </div>
-                  <h3 className="text-gray-900 dark:text-white mb-2">{skill.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">{skill.description}</p>
+                  <h3 className="mb-2 text-white">{skill.title}</h3>
+                  <p className="mb-4 text-slate-300">{skill.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {skill.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm"
+                        className="rounded-full border border-slate-600/70 bg-slate-700/60 px-3 py-1 text-sm text-slate-200"
                       >
                         {tech}
                       </span>

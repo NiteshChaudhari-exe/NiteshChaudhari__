@@ -101,69 +101,69 @@ export function Contact() {
     <>
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto" ref={ref}>
-          <h2 className={`text-gray-900 dark:text-white mb-4 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-95'}`}>
+          <h2 className={`mb-4 text-center text-white transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-95'}`}>
             Get In Touch
           </h2>
-          <p className={`text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto transition-all duration-1000 ease-out fade-delay-150 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+          <p className={`mx-auto mb-12 max-w-2xl text-center text-slate-300 transition-all duration-1000 ease-out fade-delay-150 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
             Have a project in mind or just want to chat? Feel free to reach out!
           </p>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid gap-8 md:grid-cols-2">
             {/* Contact Information */}
-            <div className={`transition-all duration-1000 ease-out fade-delay-300 ${isVisible ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 -translate-x-16 scale-95'}`}>
-              <h3 className="text-gray-900 dark:text-white mb-6">Contact Information</h3>
+            <div className={`rounded-2xl border border-slate-700/70 bg-slate-800/60 p-6 shadow-xl shadow-black/10 transition-all duration-700 ease-out sm:p-8 fade-delay-300 ${isVisible ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 -translate-x-16 scale-95'}`}>
+              <h3 className="mb-6 text-white">Contact Information</h3>
               
               <div className="space-y-4">
                 <div className="flex items-start gap-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-blue-950/30 transition-transform duration-300 group-hover:scale-110">
                     <Mail className="text-white" size={20} />
                   </div>
                   <div>
-                    <p className="text-gray-900 dark:text-white mb-1">Email</p>
-                    <a href="mailto:chaudharinitesh485@gmail.com" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                    <p className="mb-1 text-white">Email</p>
+                    <a href="mailto:chaudharinitesh485@gmail.com" className="text-slate-300 transition-colors hover:text-white">
                       chaudharinitesh485@gmail.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-950/30 transition-transform duration-300 group-hover:scale-110">
                     <Phone className="text-white" size={20} />
                   </div>
                   <div>
-                    <p className="text-gray-900 dark:text-white mb-1">Phone</p>
-                    <a href="tel:+9779821750929" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                    <p className="mb-1 text-white">Phone</p>
+                    <a href="tel:+9779821750929" className="text-slate-300 transition-colors hover:text-white">
                       +977 9821750929
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg shadow-cyan-950/30 transition-transform duration-300 group-hover:scale-110">
                     <MapPin className="text-white" size={20} />
                   </div>
                   <div>
-                    <p className="text-gray-900 dark:text-white mb-1">Location</p>
-                    <p className="text-gray-600 dark:text-gray-400">
+                    <p className="mb-1 text-white">Location</p>
+                    <p className="text-slate-300">
                       Kathmandu, Nepal (Asia)
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 p-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg text-white">
+              <div className="mt-8 rounded-2xl border border-blue-300/20 bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-white shadow-lg shadow-blue-950/30">
                 <h4 className="mb-2">Have a project or opportunity?</h4>
-                <p className="text-blue-100 text-sm">
+                <p className="text-sm text-blue-100">
                   I welcome conversations about projects, roles, and ideas. Send me a message and let&apos;s connect.
                 </p>
               </div>
             </div>
 
             {/* Contact Form */}
-            <div className={`transition-all duration-1000 ease-out fade-delay-450 ${isVisible ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 translate-x-16 scale-95'}`}>
+            <div className={`rounded-2xl border border-slate-700/70 bg-slate-800/60 p-6 shadow-xl shadow-black/10 transition-all duration-700 ease-out sm:p-8 fade-delay-450 ${isVisible ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 translate-x-16 scale-95'}`}>
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <div>
-                  <label htmlFor="name" className="block text-gray-900 dark:text-white mb-2">
+                  <label htmlFor="name" className="mb-2 block text-slate-100">
                     Name *
                   </label>
                   <input
@@ -172,10 +172,10 @@ export function Contact() {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-white ${
+                    className={`w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-400 transition-all duration-300 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
                       errors.name
-                        ? 'border-red-500 focus:ring-red-500'
-                        : 'border-gray-300 dark:border-gray-600 focus:ring-blue-500'
+                        ? 'border-red-500 focus:border-red-400 focus:ring-red-500/40'
+                        : ''
                     }`}
                     placeholder="Your name"
                   />
@@ -185,7 +185,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-gray-900 dark:text-white mb-2">
+                  <label htmlFor="email" className="mb-2 block text-slate-100">
                     Email *
                   </label>
                   <input
@@ -194,10 +194,10 @@ export function Contact() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-white ${
+                    className={`w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-400 transition-all duration-300 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
                       errors.email
-                        ? 'border-red-500 focus:ring-red-500'
-                        : 'border-gray-300 dark:border-gray-600 focus:ring-blue-500'
+                        ? 'border-red-500 focus:border-red-400 focus:ring-red-500/40'
+                        : ''
                     }`}
                     placeholder="your.email@example.com"
                   />
@@ -207,7 +207,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-gray-900 dark:text-white mb-2">
+                  <label htmlFor="message" className="mb-2 block text-slate-100">
                     Message *
                   </label>
                   <textarea
@@ -216,10 +216,10 @@ export function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     rows={5}
-                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 resize-none transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-white ${
+                    className={`w-full resize-none rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-400 transition-all duration-300 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
                       errors.message
-                        ? 'border-red-500 focus:ring-red-500'
-                        : 'border-gray-300 dark:border-gray-600 focus:ring-blue-500'
+                        ? 'border-red-500 focus:border-red-400 focus:ring-red-500/40'
+                        : ''
                     }`}
                     placeholder="Your message..."
                   />
@@ -231,7 +231,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-12 px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500 font-semibold"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-8 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-950/30 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
                   aria-busy={isSubmitting}
                 >
                   {isSubmitting ? (

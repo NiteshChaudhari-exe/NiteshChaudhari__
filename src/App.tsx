@@ -54,10 +54,10 @@ export default function App() {
       >
         Skip to main content
       </a>
-      <Suspense fallback={<div className="w-full h-screen flex items-center justify-center">Loading...</div>}>
+      <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-gray-900 text-white">Loading...</div>}>
         <ToastContainer />
         <motion.div
-          className="min-h-screen bg-gray-900 transition-colors duration-300"
+          className="min-h-screen bg-slate-950 text-slate-100"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
@@ -67,28 +67,28 @@ export default function App() {
             <Hero />
             <PageSection
               id="about"
-              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              className="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-950 py-24"
               delay={0}
             >
               <About />
             </PageSection>
             <PageSection
               id="skills"
-              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              className="relative overflow-hidden bg-slate-900 py-24"
               delay={1}
             >
               <Skills />
             </PageSection>
             <PageSection
               id="projects"
-              className="py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden relative"
+              className="relative overflow-hidden bg-slate-950 py-24"
               delay={2}
             >
               <Projects />
             </PageSection>
             <PageSection
               id="contact"
-              className="py-20 bg-white dark:bg-gray-900 overflow-hidden relative"
+              className="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-950 py-24"
               delay={3}
             >
               <Contact />

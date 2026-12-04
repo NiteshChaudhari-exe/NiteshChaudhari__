@@ -17,13 +17,13 @@ export function Projects() {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400 mb-3">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">
             Projects
           </p>
-          <h2 className="text-gray-900 dark:text-white mb-4">
+          <h2 className="mb-4 text-white">
             Work worth exploring
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+          <p className="mx-auto max-w-2xl text-lg text-slate-300">
             Browse my public repositories and current work on GitHub.
           </p>
         </div>
@@ -32,24 +32,24 @@ export function Projects() {
           href={githubProfile}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 sm:p-10 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-300 ${
+          className={`group flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-700/80 bg-gradient-to-br from-slate-800 to-slate-900 p-8 shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-2xl hover:shadow-blue-950/20 sm:flex-row sm:p-10 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
           <div className="flex items-start gap-5">
-            <span className="w-14 h-14 shrink-0 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 flex items-center justify-center">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-950/40">
               <Github size={28} aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-xl font-semibold text-gray-900 dark:text-white mb-2">
+              <span className="mb-2 block text-xl font-semibold text-white">
                 Explore my GitHub
               </span>
-              <span className="block text-gray-600 dark:text-gray-400">
+              <span className="block text-slate-300">
                 Source code, experiments, and projects in one place.
               </span>
             </span>
           </div>
-          <span className="inline-flex items-center gap-2 font-semibold text-blue-600 dark:text-blue-400 group-hover:gap-3 transition-all">
+          <span className="inline-flex items-center gap-2 font-semibold text-blue-300 transition-all group-hover:gap-3">
             View profile
             <ArrowUpRight size={18} aria-hidden="true" />
           </span>

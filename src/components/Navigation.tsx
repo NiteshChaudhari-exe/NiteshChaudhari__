@@ -65,44 +65,41 @@ export function Navigation() {
       initial={{ y: 0, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/10 transition-all duration-300 ${
         scrolled 
-          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-md border-gray-200 dark:border-gray-700' 
-          : 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-gray-200 dark:border-gray-700'
+          ? 'bg-slate-950/90 backdrop-blur-xl shadow-lg shadow-black/20'
+          : 'bg-slate-950/65 backdrop-blur-lg'
       }`}
     >
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          <a href="#home" className="text-gray-900 dark:text-white flex items-center gap-2 group">
+        <div className="flex h-[4.5rem] items-center justify-between">
+          <a href="#home" className="flex items-center gap-2 text-slate-100 group">
             <div className="min-w-[120px] flex items-center justify-center text-sm group-hover:scale-110 transition-transform duration-300">
               <BlurText
                 text="Nitesh Chaudhari"
                 delay={900}
                 animateBy="words"
                 direction="top"
-                className="text-2xl font-bold ml-4 text-gray-900 dark:text-white drop-shadow-sm"
+                className="ml-4 bg-gradient-to-r from-white via-blue-100 to-indigo-300 bg-clip-text text-2xl font-bold text-transparent drop-shadow-sm"
               />
             </div>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`text-sm transition-all duration-300 relative ${
+                  className={`relative rounded-full px-3 py-2 text-sm transition-all duration-300 ${
                     isActive 
-                      ? 'text-blue-500 dark:text-blue-400' 
-                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-blue-400/10 text-blue-200'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 animate-scale-in"></span>
-                  )}
                 </a>
               );
             })}
@@ -112,7 +109,7 @@ export function Navigation() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="hidden md:flex min-h-10 min-w-fit items-center justify-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:scale-105 active:scale-95 text-sm shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500 transition-all font-semibold"
+              className="hidden md:flex min-h-10 min-w-fit items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition-all hover:scale-105 hover:shadow-blue-500/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-300"
             >
               <MessageCircle size={16} />
               <span>Let&apos;s talk</span>
@@ -121,7 +118,7 @@ export function Navigation() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+              className="rounded-xl p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
               aria-label="Toggle menu"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -133,17 +130,17 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div id="mobile-navigation" className="lg:hidden py-4 border-t border-gray-200 dark:border-gray-700" ref={mobileMenuRef}>
+          <div id="mobile-navigation" className="mb-4 rounded-2xl border border-white/10 bg-slate-900/95 p-3 shadow-xl lg:hidden" ref={mobileMenuRef}>
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`block py-2 transition-colors ${
+                  className={`block rounded-xl px-4 py-3 transition-colors ${
                     isActive 
-                      ? 'text-blue-500 dark:text-blue-400' 
-                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-blue-400/10 text-blue-200'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`}
                   onClick={() => setIsOpen(false)}
                 >
